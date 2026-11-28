@@ -77,6 +77,7 @@ h2{font-weight:900;font-size:22px;margin:6px 0 14px}
 .opt.bad{border-color:var(--red);background:var(--badbg);color:var(--red-d);box-shadow:0 3px 0 var(--red);animation:shake .3s}
 .opt.done{opacity:.35;border-color:var(--line);background:var(--soft);box-shadow:none}
 @keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.opt.multi{display:flex;align-items:center;gap:12px}.opt .box{flex:none;width:24px;height:24px;border:2px solid currentColor;border-radius:7px;display:grid;place-items:center;font-size:15px;opacity:.8}
 .tf{flex-direction:row}.tf .opt{flex:1;text-align:center;font-size:18px}
 .match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .match .col{display:flex;flex-direction:column;gap:10px}
@@ -541,6 +542,136 @@ const UNITS = [
 ]}
 ];
 
+UNITS.push(
+{ id:"u13", title:"Physical Security", desc:"Facility assessment, protection systems", color:"#8d6e63", lessons:[
+ { id:"u13l1", title:"Assessing a facility", theory:[
+  ["Why physical security?","Your best IT controls fail if someone walks in and carries off the server – or plugs a keylogger into the CEO's PC. In the castle metaphor, physical security is the <b>moat</b>."],
+  ["Know before you assess","Before assessing risks, learn the: <b>security goals</b> · <b>facility layout</b> · <b>facility operations</b> · <b>policies & procedures</b> · <b>legal & regulatory</b> requirements."],
+  ["Goals & layout","<b>Goals</b>: why does management (not) want security? Necessary evil or integrated in processes?<br><b>Layout</b>: how many sites, where does the site end and public space begin (fence? lawn? nothing?), access points (doors, windows, garage), wall/ceiling materials, infrastructure (HVAC, fiber/telephone, power), rooms (where is IT, safes, hazardous material)."],
+  ["External factors & operations","External: topology, trees/bushes blocking surveillance, wildlife triggering false alarms, climate, noise (incl. EM), even asteroid strikes (can't prevent → redundancy). Existing protection: fences, cameras, entry control, response force.<br><b>Operations</b>: working hours & shift changes, emergency access, employees & externals, procurement & delivery, maintenance windows, asset tracking (GPS, RFID), location of key personnel and computing (same place? same power circuit?).<br><b>Policies</b>: who gives out keys, visitors, off-hours entry."]],
+  qs:[
+  {t:"mc",q:"Why does IT security need physical security?",o:["An attacker could simply carry off the server or plant a keylogger","Physical attacks are always cheaper to defend","Firewalls need locks","It replaces encryption"],a:0,e:"If the physical layer fails, the best IT controls can be bypassed."},
+  {t:"match",q:"Match the assessment question to its area",pairs:[["Why does management (not) want security?","Security goals"],["Where does the site end and public space begin?","Facility layout"],["When are the shift changes?","Facility operations"],["Who gives out keys?","Policies & procedures"],["Which fire and privacy laws apply?","Legal & regulatory"]],e:"Five areas to understand before assessing physical risk."},
+  {t:"multi",q:"Which questions belong to the <b>facility layout</b> assessment? Select all that apply.",o:["What are the walls and ceilings made of?","Where are the access points (doors, windows, garage)?","Where is the HVAC and power distribution?","What are the working hours?"],a:[0,1,2],e:"Working hours are facility operations."},
+  {t:"tf",q:"Wildlife that might trigger false alarms is an external factor worth considering.",a:true,e:"So are trees/bushes that block surveillance, climate and noise sources."},
+  {t:"mc",q:"An asteroid strike is very unlikely and can't be prevented. The sensible answer is…",o:["Redundancy (e.g. other sites)","Ignore it completely","A stronger roof","More cameras"],a:0,e:"You can't stop it, but redundancy keeps you available."},
+  {t:"mc",q:"GPS transmitters on machinery and RFID tags on products are examples of…",o:["Asset tracking (facility operations)","Deterrence","Security goals","Regulations"],a:0,e:"Part of the supporting functions in facility operations."},
+  {t:"mc",q:"All servers are in one room on one power circuit. Which goal is most at risk?",o:["Availability","Confidentiality","Non-repudiation","Authenticity"],a:0,e:"A single point of failure – one fire or power cut takes everything down."}]},
+ { id:"u13l2", title:"Protection systems & rules", theory:[
+  ["Physical protection systems (PPS)","4 categories:<br><b>Deterrence</b> – make the site (appear) hard to breach<br><b>Detection</b> – timely discovery of the adversary<br><b>Delay</b> – slow down the adversary's progress<br><b>Response</b> – interrupt and neutralize the attacker"],
+  ["Regulations","Laws may mandate controls: safety & health (fire regulations), privacy (<b>GDPR</b>), employment practices (workplace conditions, freelancers vs employees, NDAs)."],
+  ["Standards","Physical controls appear in <b>ISO 27001</b> (physical & environmental), <b>Common Criteria</b>, <b>NIST 800-53</b> and <b>PCI-DSS</b>.<br>ISO 27001 secure areas: physical security perimeter (card gates, walls, manned reception), physical entry control, securing offices/rooms, protection against external & environmental threats, public access/delivery/loading areas."]],
+  qs:[
+  {t:"order",q:"Order the four PPS categories as an attack unfolds",items:["Deterrence","Detection","Delay","Response"],e:"Scare them off → spot them → slow them → stop them."},
+  {t:"match",q:"Match the control to the PPS category",pairs:[["Visible fences and warning signs","Deterrence"],["Motion sensors and cameras","Detection"],["Heavy doors and strong locks","Delay"],["Security guards intervening","Response"]],e:"Delay must last until the response arrives."},
+  {t:"multi",q:"Which security standards include physical/environmental controls? Select all that apply.",o:["ISO 27001","NIST 800-53","PCI-DSS","Common Criteria"],a:[0,1,2,3],e:"All four – on the exam, “all correct” is possible."},
+  {t:"mc",q:"ISO 27001 audit question: “What physical border protects the information processing facility?” This is about…",o:["The physical security perimeter","Encryption at rest","Incident response","Password policy"],a:0,e:"Examples: card-controlled gate, walls, manned reception."},
+  {t:"multi",q:"Which are laws/regulations that can mandate physical controls? Select all that apply.",o:["Fire regulations","GDPR","Employment practice rules","CVSS"],a:[0,1,2],e:"CVSS is a vulnerability scoring system, not a law."},
+  {t:"tf",q:"Physical security isn't directly IT-related, so IT can ignore it.",a:false,e:"If physical security fails, IT security can be circumvented."}]}
+]},
+{ id:"u14", title:"Risk Management", desc:"ISO 31000, process, analysis", color:"#26a69a", lessons:[
+ { id:"u14l1", title:"ISO 31000 & key terms", theory:[
+  ["ISO 31000:2018","ISO = International Organization for Standardization (worldwide federation). ISO 31000 gives <b>principles, a framework and a process</b> for managing risk. Not industry-specific: any organization, its whole life, any activity incl. decision-making. Iterative, part of governance and leadership, considers internal & external context incl. <b>human behaviour and culture</b>."],
+  ["Core definitions","<b>Risk</b>: effect of uncertainty on objectives (positive, negative or both).<br><b>Risk management</b>: coordinated activities to direct and control an organization with regard to risk.<br><b>Risk formula</b>: Risk = Likelihood × Consequences"],
+  ["More terms","<b>Stakeholder</b> (“interested party”): can affect, be affected, or feel affected.<br><b>Risk source</b>: element that can give rise to risk.<br><b>Event</b>: occurrence or change of circumstances – may be something expected that <i>doesn't</i> happen.<br><b>Consequence</b>: outcome affecting objectives; can cascade.<br><b>Likelihood</b>: chance of something happening (“probability”).<br><b>Control</b>: measure that maintains and/or modifies risk – may not have the intended effect."]],
+  qs:[
+  {t:"mc",q:"ISO 31000 defines risk as…",o:["Effect of uncertainty on objectives","Any negative event","Likelihood of a cyberattack","A vulnerability that is exploited"],a:0,e:"Short, abstract, exam-relevant."},
+  {t:"tf",q:"In ISO 31000, the effect of a risk can only be negative.",a:false,e:"It can be positive, negative or both – opportunities as well as threats."},
+  {t:"match",q:"Match the ISO 31000 term",pairs:[["Stakeholder","Can affect or be affected by a decision"],["Risk source","Element that can give rise to risk"],["Control","Measure that maintains or modifies risk"],["Consequence","Outcome of an event affecting objectives"]],e:"Likelihood = chance of something happening."},
+  {t:"tf",q:"ISO 31000 is specific to the IT industry.",a:false,e:"It's a common approach for any type of risk, sector or organization."},
+  {t:"tf",q:"An event can be something expected that does not happen.",a:true,e:"Events can also have several causes and consequences."},
+  {t:"mc",q:"Risk management is…",o:["Coordinated activities to direct and control an organization with regard to risk","Buying insurance","Removing all risks","A yearly audit"],a:0,e:"ISO 31000 definition."},
+  {t:"fill",q:"Risk = Likelihood × ___ (risk management wording)",a:["consequences","consequence","impact"],e:"The cybersecurity slides say Impact; the RM course says Consequences – same idea."}]},
+ { id:"u14l2", title:"The risk management process", theory:[
+  ["Scope & context","<b>Scope</b>: objectives, resources required, responsibilities, tools & techniques.<br><b>Context</b>: which organization/department/entity? which area/level? which assets to protect?"],
+  ["Assets to protect","Human assets (lives, limbs, psychological harm) · direct monetary damage · damage to the environment · political-social consequences (reputation, controversies) · anything else you deem important."],
+  ["The process","Scope, context, criteria → <b>Risk assessment</b> = identification → analysis → evaluation → <b>Risk treatment</b>.<br>Alongside every step: <b>communication & consultation</b>, <b>monitoring & review</b>, <b>recording & reporting</b>."],
+  ["Risk identification","Which risks matter for my scope? Involve experts from <b>all departments</b> (HR, admin, IT…).<br><b>All-hazards approach</b>: list everything that could go wrong.<br><b>Scenario-based</b>: a specific story – “earthquake, magnitude 8.0, Tuesday, workday”. A <b>credible worst case scenario</b> is the realistic most horrible outcome."]],
+  qs:[
+  {t:"order",q:"Order the ISO 31000 process",items:["Scope, context & criteria","Risk identification","Risk analysis","Risk evaluation","Risk treatment"],e:"Identification, analysis and evaluation together form risk assessment."},
+  {t:"mc",q:"<b>Risk assessment</b> consists of…",o:["Identification, analysis, evaluation","Treatment and reporting","Scope and context","Accept, avoid, share"],a:0,e:"Treatment comes after assessment."},
+  {t:"match",q:"Match the identification approach",pairs:[["All-hazards approach","List everything that could go wrong"],["Scenario-based","A specific story of how a risk happens"],["Credible worst case","Realistic most horrible outcome"]],e:"E.g. “earthquake 8.0 on a Tuesday workday”."},
+  {t:"multi",q:"Which are asset categories to protect? Select all that apply.",o:["Human assets (lives, limbs, mental health)","Direct monetary damage","Damage to the environment","Political-social (reputation)"],a:[0,1,2,3],e:"All four, plus anything else you deem important."},
+  {t:"mc",q:"Who should take part in risk identification?",o:["Experts from all departments","Only the IT team","Only management","Only external consultants"],a:0,e:"HR, administration, IT… each sees different risks."},
+  {t:"tf",q:"Risk communication only happens at the end of the process.",a:false,e:"It runs alongside all steps, with internal and external stakeholders."},
+  {t:"match",q:"Scope or context?",pairs:[["Resources required","Scope"],["Which department is assessed?","Context"]],e:"Scope = objectives, resources, responsibilities, tools. Context = for whom, which level, which assets."}]},
+ { id:"u14l3", title:"Analysis, evaluation, treatment", theory:[
+  ["Risk analysis","For each scenario: Risk = Likelihood × Consequences.<br>Likelihood from frequency: count similar incidents ÷ years (once a year? once a decade?).<br>Consequence levels, e.g. L1 €0–100k · L2 100k–500k · L3 500k–1M · L4 1M–10M · L5 >10M. Map results on a matrix."],
+  ["Risk evaluation","Purpose: <b>support decisions</b> by comparing analysis results (matrix) with the <b>risk criteria</b> to see where action is needed. Outcome: do nothing further, or consider treatment options. Prioritize."],
+  ["Risk treatment","Select and implement options: <b>accept</b> · <b>avoid</b> · <b>decrease likelihood</b> (reduction) · <b>decrease consequences</b> (mitigation) · <b>share</b> (e.g. insurance)."],
+  ["Louvre example","Protest: likelihood 5 (60 in a decade), consequence 3.<br>Robbery: likelihood 1, consequence 5 (€88M).<br>Flood: likelihood 5 (~2/year), consequence 4 (2016: €121.5M)."]],
+  qs:[
+  {t:"num",q:"Louvre flood: likelihood 5 × consequence 4 = ?",a:20,tol:0,e:"The highest of the three scenarios."},
+  {t:"mc",q:"Protest (5×3), robbery (1×5), flood (5×4). Which has the highest risk?",o:["Flood","Robbery","Protest","All equal"],a:0,e:"20 > 15 > 5. A rare event with huge damage can still rank lower."},
+  {t:"num",q:"60 protests in the last decade = how many per year on average?",a:6,tol:0,e:"Count incidents ÷ years."},
+  {t:"mc",q:"Scale L1 0–100k, L2 100k–500k, L3 500k–1M, L4 1M–10M, L5 >10M. A €750,000 loss is…",o:["L3","L2","L4","L5"],a:0,e:"Between 500k and 1M."},
+  {t:"match",q:"Match the treatment",pairs:[["Insurance for the paintings","Share the risk"],["Regular maintenance of pipes","Decrease likelihood"],["Protective display cases","Decrease consequences"],["Stop the risky activity","Avoid"],["Budget for it and live with it","Accept"]],e:"Five treatment options from the lecture."},
+  {t:"mc",q:"The purpose of risk evaluation is to…",o:["Support decisions by comparing results with risk criteria","List all hazards","Buy insurance","Calculate CVSS"],a:0,e:"It decides where action is needed."},
+  {t:"tf",q:"Risk evaluation can conclude: do nothing further.",a:true,e:"If the risk is within the acceptance criteria."}]},
+ { id:"u14l4", title:"Perception & communication", theory:[
+  ["Why communicate risk?","Help stakeholders understand the risk, the basis for decisions and why actions are needed – so people can prepare. Do it <b>before</b> a crisis, and throughout the process."],
+  ["Fear & perception","Fear triggers <b>fight-or-flight</b>: higher blood pressure, we don't think normally.<br><b>Risk perception</b> = public outrage vs actual hazard (e.g. nuclear power plants feel scarier than they statistically are)."],
+  ["Ground rules","Know your recipients/key participants · <b>max 3 key messages</b> · tailor to recipients (“what can I do?”) · be open & transparent, also about uncertainties · correctness · comprehensibility & <b>relevant risk comparisons</b> · no panic, no attacking people.<br>“20% chance of rain” is hard to grasp; “2 in 10” is clearer.<br>Examples: medicine leaflet, airplane safety card."]],
+  qs:[
+  {t:"num",q:"Maximum number of key messages in a risk communication?",a:3,tol:0,e:"Fewer is fine, more is too many."},
+  {t:"mc",q:"Risk perception is about…",o:["Public outrage vs actual hazard","Calculating likelihood exactly","Buying insurance","CVSS scores"],a:0,e:"How big a risk feels vs how big it is."},
+  {t:"tf",q:"Good risk communication hides uncertainties to avoid panic.",a:false,e:"Be open and transparent – also communicate insecurities."},
+  {t:"multi",q:"Which are ground rules of risk communication? Select all that apply.",o:["Tailor it to the recipients (“what can I do?”)","Use relevant risk comparisons","Be open and transparent","Include as many key messages as possible"],a:[0,1,2],e:"Max 3 key messages."},
+  {t:"mc",q:"Which is a classic risk communication product?",o:["Airplane emergency safety card","A firewall log","A CVE entry","A bank statement"],a:0,e:"Also the information leaflet in medicine packs."},
+  {t:"mc",q:"Under fear, people…",o:["Go into fight-or-flight and don't think normally","Become more rational","Ignore all risks","Read instructions carefully"],a:0,e:"That's why messages must be simple and actionable."},
+  {t:"mc",q:"Why is “20% chance of rain” a weak risk message?",o:["Percentages are hard to grasp – “2 in 10” is clearer","It's too exact","It's legally required","It uses no numbers"],a:0,e:"Comprehensibility matters."}]}
+]},
+{ id:"u15", title:"Software Project Risks", desc:"Classification, identification, planning", color:"#5c6bc0", lessons:[
+ { id:"u15l1", title:"Identifying project risks", theory:[
+  ["Risk in software projects","Risk management = identifying risks and planning to minimise their effect on a project.<br>Two classification dimensions: the <b>type</b> of risk (technical, organizational…) and <b>what is affected</b> (project, product, business)."],
+  ["Checklist of risk types","<b>Technology</b> (incompatible software) · <b>Organizational</b> · <b>People</b> (developers fight, key person leaves) · <b>Requirements</b> (unclear customer wants) · <b>Estimation</b> (time underestimated)."],
+  ["ISO 16085 approaches","Risk questionnaires · taxonomies (hierarchical classification) · brainstorming · scenario analysis · measurement analysis · from consequences back to the risk · lessons learned from other projects."],
+  ["Carr et al. (SEI taxonomy)","Risks are usually <b>known by technical staff but poorly communicated</b> · a structured, repeatable method is needed · cover all development and support areas · create a <b>non-judgemental</b> environment so controversial views are heard · the number of risks found says nothing about project success.<br>Requirements attributes: stability, completeness, clarity, validity, feasibility, precedent, scale."]],
+  qs:[
+  {t:"match",q:"Match the example to the risk type",pairs:[["Time to develop is underestimated","Estimation"],["Software components turn out incompatible","Technology"],["Developers keep fighting","People"],["Customer's wants are unclear","Requirements"]],e:"A checklist of common risk types helps identification."},
+  {t:"multi",q:"Which are risk identification approaches (ISO 16085)? Select all that apply.",o:["Brainstorming","Taxonomies","Lessons learned from other projects","CVSS scoring"],a:[0,1,2],e:"CVSS scores vulnerability severity – not a project risk identification method."},
+  {t:"tf",q:"According to Carr et al., the number of risks found tells you whether a project will fail.",a:false,e:"No overall judgement can be made from the number or nature of risks."},
+  {t:"mc",q:"Carr et al.: software development risks are usually…",o:["Known by technical staff but poorly communicated","Unknown to everyone","Only known by customers","Always technical"],a:0,e:"So the process must make it safe to speak up."},
+  {t:"mc",q:"Why should risk identification be non-judgemental?",o:["So tentative or controversial views are heard","To finish faster","Because risks don't matter","To blame the right person"],a:0,e:"Non-attribution encourages honesty."},
+  {t:"match",q:"Match the requirements attribute",pairs:[["Are requirements changing during production?","Stability"],["Are there TBDs in the specification?","Completeness"],["Will they lead to what the customer has in mind?","Validity"],["Has the company ever built something like this?","Precedent"]],e:"From the SEI taxonomy questionnaire."}]},
+ { id:"u15l2", title:"Risk planning & case studies", theory:[
+  ["Risk planning","Consider each risk and pick a strategy (avoid, mitigate, transfer, accept):<br><b>Avoidance</b> – reduce the probability the risk arises<br><b>Minimization</b> – reduce its impact<br><b>Contingency</b> – plans for when the risk does arise"],
+  ["Cynefin framework","Sense-making for decisions: <b>simple/obvious</b> (clear cause-effect, best practice) · <b>complicated</b> (needs expert analysis) · <b>complex</b> (cause-effect only clear in hindsight – probe first) · <b>chaotic</b> (act first to stabilize)."],
+  ["Case studies","<b>Barings Bank (1995)</b>: trader Nick Leeson controlled his own records and hid losses → segregation of duties, real oversight, third-party trade verification.<br><b>Crans-Montana bar fire</b>: → clearly marked exits (3+ for 100+ people), sprinklers/extinguishers when renovating, professional fire inspections."]],
+  qs:[
+  {t:"match",q:"Match the planning strategy",pairs:[["Avoidance strategy","Reduce the probability"],["Minimization strategy","Reduce the impact"],["Contingency plan","What to do if it happens"]],e:"Same ideas as the treatment options."},
+  {t:"mc",q:"Barings Bank: Leeson controlled his own trading records. The key missing control?",o:["Segregation of duties","Stronger passwords","A firewall","Insurance"],a:0,e:"Also missing: supervision and third-party trade verification."},
+  {t:"multi",q:"Which measures could have reduced the Crans-Montana fire risk? Select all that apply.",o:["Clearly marked emergency exits","Sprinklers and fire extinguishers","Professional fire safety inspections","More soundproofing foam"],a:[0,1,2],e:"Flammable soundproofing was part of the problem."},
+  {t:"match",q:"Match the Cynefin domain",pairs:[["Simple / obvious","Clear cause and effect – best practice"],["Complicated","Needs expert analysis"],["Complex","Cause and effect only in hindsight"],["Chaotic","Act first to stabilize"]],e:"Different situations need different decision styles."},
+  {t:"mc",q:"A contingency plan is…",o:["A plan for dealing with the risk if it happens","A plan to avoid all risks","An insurance contract","A risk matrix"],a:0,e:"E.g. backup suppliers, rollback procedures."}]}
+]},
+{ id:"u16", title:"Exam Prep", desc:"Format + select-all drills", color:"#f50057", lessons:[
+ { id:"u16l1", title:"Exam format & select-all", theory:[
+  ["The exam","bizExaminer, <b>90 min</b>, closed book: ~45 min Cybersecurity + ~45 min Risk Management.<br>Cybersecurity part from a pool of 135 questions: <b>3 fundamentals</b>, <b>7 long questions</b>, <b>15 short true/false</b>. Logical “what would you do?” questions, not memorized definitions; also theory like “what is ISO…”.<br>Risk Management part: 10 a/b/c/d questions with one correct answer."],
+  ["Select all that apply","Pick <b>every</b> correct answer. <b>All</b> can be correct – and <b>none</b> can be correct (then submit with nothing selected). Long questions give partial credit, but wrong selections <b>deduct</b> points (never below 0). Time is not the problem – read carefully.<br>In this app, these questions say “select all that apply”."]],
+  qs:[
+  {t:"multi",q:"Which are part of the CIA triad? Select all that apply.",o:["Confidentiality","Integrity","Availability","Authorization"],a:[0,1,2],e:"Authorization is access control, not CIA."},
+  {t:"multi",q:"Which are <b>symmetric</b> algorithms? Select all that apply.",o:["RSA","ECC","ElGamal","Diffie-Hellman"],a:[],e:"None! All four are asymmetric. On the exam, submitting nothing can be right."},
+  {t:"multi",q:"Which help against online brute-force attacks? Select all that apply.",o:["Multi-factor authentication","Tarpitting","Monitoring failed logins","Locking accounts after 3 attempts"],a:[0,1,2],e:"Lockouts hurt availability – a course “don't”."},
+  {t:"multi",q:"Which are true about a cryptographic hash? Select all that apply.",o:["Output has a fixed length","It is one-way","Any input length is allowed","It protects integrity"],a:[0,1,2,3],e:"All correct."},
+  {t:"multi",q:"Which are examples of security by obscurity? Select all that apply.",o:["SSH on port 2222","Hiding software versions","Firewall DROP instead of REJECT","An unlinked /admin page"],a:[0,1,2,3],e:"All four rely on secrecy of details."},
+  {t:"multi",q:"Which mitigate SQL injection? Select all that apply.",o:["Prepared statements","ORMs / abstraction","Input validation","Base64-encoding the query"],a:[0,1,2],e:"Encoding the query is not a defense."},
+  {t:"multi",q:"Which are valid risk treatment options? Select all that apply.",o:["Accept","Avoid","Share (insurance)","Decrease likelihood or consequences"],a:[0,1,2,3],e:"All five classic options are covered here."},
+  {t:"multi",q:"Which statements about SBOMs are true? Select all that apply.",o:["They prevent malicious packages","They fix vulnerabilities automatically","They replace patching"],a:[],e:"None – SBOMs give visibility only."}]},
+ { id:"u16l2", title:"Scenario questions", theory:[
+  ["Think, don't recite","Exam questions describe a situation and ask what's affected or what you'd do. Map the scenario to a concept: CIA goal? Which principle? Which OWASP category? Which treatment?"]],
+  qs:[
+  {t:"multi",q:"A classmate leaves their laptop unlocked in class; someone <b>unchecks</b> everyone in the eDesktop attendance list. Which CIA goals are affected? Select all that apply.",o:["Confidentiality","Integrity","Availability"],a:[0,1,2],e:"They saw the data (C), changed it (I), and the correct record is no longer available (A) – lecture example."},
+  {t:"mc",q:"Someone only <b>looks</b> at another group's attendance on an unattended laptop. Which goal is violated?",o:["Confidentiality","Integrity","Availability","None"],a:0,e:"Fix: lock the laptop."},
+  {t:"mc",q:"A pacemaker must not be compromised so the patient stays safe. Protecting the device itself is ___, the patient's wellbeing is ___.",o:["security · safety","safety · security","integrity · availability","authN · authZ"],a:0,e:"Lecture example: systems can protect humans too."},
+  {t:"mc",q:"A web shop shows “User does not exist” on failed logins. What would you change?",o:["Use a generic “username and/or password incorrect”","Add more details","Lock the account","Show the password hint"],a:0,e:"Prevents user enumeration (A07)."},
+  {t:"mc",q:"Your auth service times out and the app lets everyone in. Which OWASP category?",o:["A10 Mishandling of Exceptional Conditions","A05 Injection","A03 Supply Chain","A09 Logging"],a:0,e:"Fail closed, not open."},
+  {t:"mc",q:"A new critical CVE drops for a logging library. What tells you fastest which apps are affected?",o:["An SBOM in a dependency-tracking system","A port scan","A pentest","CVSS"],a:0,e:"“You cannot secure what you cannot inventory.”"},
+  {t:"mc",q:"A company insures its server room against fire. Which treatment is this?",o:["Sharing the risk","Avoiding the risk","Accepting the risk","Decreasing likelihood"],a:0,e:"Insurance transfers/shares the financial consequence."},
+  {t:"mc",q:"Penetration test or red team? Goal: check whether the SOC notices and responds to a realistic attack, without warning them.",o:["Red team","Penetration test","Vulnerability scan","SAST"],a:0,e:"Red teaming tests detection & response and is kept secret."}]}
+]}
+);
+
 </script>
 <script>
 (function(){
@@ -705,12 +836,13 @@ function startPractice(kind){
 function newQ(){
  const L=lessonState;const q=L.queue[0];if(!q)return;
  L.cur={q,checked:false,ok:null,sel:null,input:"",order:[],pool:q.t==="order"?shuffle(q.items.map((x,i)=>i)):[],
-  opts:q.t==="mc"?shuffle(q.o.map((x,i)=>i)):[],
+  opts:(q.t==="mc"||q.t==="multi")?shuffle(q.o.map((x,i)=>i)):[],msel:new Set(),
   left:q.t==="match"?shuffle(q.pairs.map((x,i)=>i)):[],right:q.t==="match"?shuffle(q.pairs.map((x,i)=>i)):[],mL:null,matched:new Set(),badFlash:null,erred:false};
  if(L.cur.q.t==="order"&&L.cur.pool.every((v,i)=>v===i)&&L.cur.pool.length>1)L.cur.pool.reverse();
 }
 function answerText(q){
  if(q.t==="mc")return q.o[q.a];
+ if(q.t==="multi")return q.a.length?q.a.map(i=>q.o[i]).join("<br>"):"None of them";
  if(q.t==="tf")return q.a?"True":"False";
  if(q.t==="num")return String(q.a)+(q.unit?" "+q.unit:"");
  if(q.t==="fill")return esc(q.a[0]);
@@ -720,6 +852,7 @@ function answerText(q){
 }
 function canCheck(){
  const c=lessonState.cur,q=c.q;
+ if(q.t==="multi")return true;
  if(q.t==="mc"||q.t==="tf")return c.sel!==null;
  if(q.t==="num"||q.t==="fill")return c.input.trim()!=="";
  if(q.t==="order")return c.order.length===q.items.length;
@@ -728,6 +861,7 @@ function canCheck(){
 function check(){
  const L=lessonState,c=L.cur,q=c.q;let ok=false;
  if(q.t==="mc")ok=c.sel===q.a;
+ else if(q.t==="multi")ok=c.msel.size===q.a.length&&q.a.every(i=>c.msel.has(i));
  else if(q.t==="tf")ok=c.sel===q.a;
  else if(q.t==="num"){const v=parseFloat(c.input.replace(/\s/g,"").replace(",","."));ok=!isNaN(v)&&Math.abs(v-q.a)<=(q.tol||0);}
  else if(q.t==="fill")ok=q.a.some(a=>norm(a)===norm(c.input)||norm(a).replace(/\s/g,"")===norm(c.input).replace(/\s/g,""));
@@ -785,10 +919,12 @@ function renderLesson(){
   foot=`<div class="lfoot"><button class="btn" data-l="exit">Continue</button></div>`;
  } else {
   const c=L.cur,q=c.q;
-  const label={mc:"Choose the answer",tf:"True or false?",match:"Tap the matching pairs",num:"Calculate",fill:"Type the answer",order:"Put in the right order"}[q.t];
+  const label={multi:"Select all that apply",mc:"Choose the answer",tf:"True or false?",match:"Tap the matching pairs",num:"Calculate",fill:"Type the answer",order:"Put in the right order"}[q.t];
   body=`<div class="qtype">${L.mode!=="lesson"&&q.lesson?esc(q.lesson.title)+" · ":""}${label}</div><p class="qtext">${q.q}</p>`;
   if(q.t==="mc"){
    body+=`<div class="opts">${c.opts.map(i=>{let cl="";if(c.checked){if(i===q.a)cl="ok";else if(i===c.sel)cl="bad";}else if(i===c.sel)cl="sel";return `<button class="opt ${cl}" data-o="${i}" ${c.checked?"disabled":""}>${q.o[i]}</button>`;}).join("")}</div>`;
+  } else if(q.t==="multi"){
+   body+=`<div class="opts">${c.opts.map(i=>{const on=c.msel.has(i),right=q.a.includes(i);let cl="";if(c.checked){if(right)cl="ok";else if(on)cl="bad";}else if(on)cl="sel";return `<button class="opt multi ${cl}" data-ms="${i}" ${c.checked?"disabled":""}><span class="box">${(c.checked?right:on)?"✓":""}</span>${q.o[i]}</button>`;}).join("")}</div><div class="unit-note">All can be correct – or none. Nothing selected means “none”.</div>`;
   } else if(q.t==="tf"){
    body+=`<div class="opts tf">${[true,false].map(v=>{let cl="";if(c.checked){if(v===q.a)cl="ok";else if(v===c.sel)cl="bad";}else if(v===c.sel)cl="sel";return `<button class="opt ${cl}" data-tf="${v}" ${c.checked?"disabled":""}>${v?"True":"False"}</button>`;}).join("")}</div>`;
   } else if(q.t==="match"){
@@ -838,6 +974,7 @@ document.addEventListener("click",e=>{
  if(l==="cont"){cont();return;}
  if(!c||c.checked)return;
  if(t.dataset.o!==undefined){c.sel=+t.dataset.o;render();return;}
+ if(t.dataset.ms!==undefined){const i=+t.dataset.ms;c.msel.has(i)?c.msel.delete(i):c.msel.add(i);render();return;}
  if(t.dataset.tf!==undefined){c.sel=t.dataset.tf==="true";render();return;}
  if(t.dataset.op!==undefined){c.order.push(+t.dataset.op);render();return;}
  if(t.dataset.ou!==undefined){c.order.splice(+t.dataset.ou,1);render();return;}

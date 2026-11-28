@@ -1,6 +1,6 @@
 # CyberPath
 
-Duolingo-style app for learning the CSDP4VO *Cybersecurity & Data Protection* course: 12 units, 34 lessons, 218 questions, XP, streaks, hearts and mistake review. Installable as a PWA and works offline.
+Duolingo-style app for learning the CSDP4VO *Cybersecurity & Data Protection* course: 16 units, 44 lessons, 286 questions (incl. Physical Security, Risk Management and exam prep), XP, streaks, hearts and mistake review. Installable as a PWA and works offline.
 
 ## Publish on GitHub Pages
 
